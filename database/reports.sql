@@ -48,11 +48,12 @@ SELECT
     household.PrimaryContactName AS Household,
     household.HouseholdSize,
     COUNT(DISTINCT distribution.DistributionId) AS VisitCount,
-    COUNT(DISTINCT line.FoodItemId) AS DistinctFoodItems,
+    COUNT(DISTINCT lot.FoodItemId) AS DistinctFoodItems,
     ROUND(SUM(line.Quantity), 2) AS TotalQuantity
 FROM Households AS household
 LEFT JOIN Distributions AS distribution ON distribution.HouseholdId = household.HouseholdId
 LEFT JOIN DistributionLines AS line ON line.DistributionId = distribution.DistributionId
+LEFT JOIN InventoryLots AS lot ON lot.InventoryLotId = line.InventoryLotId
 GROUP BY household.HouseholdId, household.PrimaryContactName, household.HouseholdSize
 ORDER BY VisitCount DESC, household.PrimaryContactName;
 
