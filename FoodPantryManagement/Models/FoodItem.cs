@@ -17,5 +17,4 @@ public sealed class FoodItem
     public bool IsActive { get; set; } = true;
 
     public ICollection<InventoryLot> InventoryLots { get; set; } = new List<InventoryLot>();
-    public ICollection<DistributionLine> DistributionLines { get; set; } = new List<DistributionLine>();
 }
