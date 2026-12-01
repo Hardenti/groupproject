@@ -134,6 +134,7 @@ public sealed class DistributionsController(
     {
         Distribution? distribution = await Db.Distributions
             .Include(item => item.Lines)
+                .ThenInclude(line => line.InventoryLot)
             .FirstOrDefaultAsync(item => item.DistributionId == id, cancellationToken);
         if (distribution is null)
         {
@@ -141,7 +142,7 @@ public sealed class DistributionsController(
         }
 
         Dictionary<int, decimal> quantities = distribution.Lines
-            .GroupBy(line => line.FoodItemId)
+            .GroupBy(line => line.InventoryLot!.FoodItemId)
             .ToDictionary(group => group.Key, group => group.Sum(line => line.Quantity));
         DistributionFormViewModel model = new()
         {
@@ -270,7 +271,8 @@ public sealed class DistributionsController(
             .Include(item => item.Household)
             .Include(item => item.PantrySite)
             .Include(item => item.Lines)
-                .ThenInclude(line => line.FoodItem)
+                .ThenInclude(line => line.InventoryLot)
+                    .ThenInclude(lot => lot!.FoodItem)
             .FirstOrDefaultAsync(item => item.DistributionId == id, cancellationToken);
         return distribution is null ? NotFound() : View(distribution);
     }
@@ -340,7 +342,6 @@ public sealed class DistributionsController(
                 lot.QuantityRemaining -= issued;
                 distribution.Lines.Add(new DistributionLine
                 {
-                    FoodItemId = itemGroup.Key,
                     InventoryLotId = lot.InventoryLotId,
                     Quantity = issued
                 });
@@ -393,7 +394,8 @@ public sealed class DistributionsController(
                 .ToListAsync(cancellationToken);
             foreach (DistributionLine line in oldLines.Where(line => line.InventoryLot?.PantrySiteId == pantrySiteId))
             {
-                available[line.FoodItemId] = available.GetValueOrDefault(line.FoodItemId) + line.Quantity;
+                int foodItemId = line.InventoryLot!.FoodItemId;
+                available[foodItemId] = available.GetValueOrDefault(foodItemId) + line.Quantity;
             }
         }
 

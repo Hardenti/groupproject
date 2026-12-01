@@ -114,9 +114,7 @@ public sealed class FoodItemsController(PantryDbContext db) : PantryController(d
             return NotFound();
         }
 
-        bool isReferenced = await Db.InventoryLots.AnyAsync(lot => lot.FoodItemId == id, cancellationToken)
-            || await Db.DistributionLines.AnyAsync(line => line.FoodItemId == id, cancellationToken);
-        if (isReferenced)
+        if (await Db.InventoryLots.AnyAsync(lot => lot.FoodItemId == id, cancellationToken))
         {
             TempData["Error"] = "This item is referenced by pantry records. Mark it inactive instead of deleting it.";
             return RedirectToAction(nameof(Index));
