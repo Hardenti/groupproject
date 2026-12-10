@@ -94,15 +94,12 @@ CREATE INDEX IX_Distributions_DistributedAt ON Distributions(DistributedAt);
 CREATE TABLE DistributionLines (
     DistributionLineId INTEGER PRIMARY KEY AUTOINCREMENT,
     DistributionId INTEGER NOT NULL,
-    FoodItemId INTEGER NOT NULL,
     InventoryLotId INTEGER NOT NULL,
     Quantity REAL NOT NULL CHECK (Quantity > 0 AND Quantity <= 100000),
     FOREIGN KEY (DistributionId) REFERENCES Distributions(DistributionId) ON DELETE CASCADE,
-    FOREIGN KEY (FoodItemId) REFERENCES FoodItems(FoodItemId) ON DELETE RESTRICT,
     FOREIGN KEY (InventoryLotId) REFERENCES InventoryLots(InventoryLotId) ON DELETE RESTRICT
 );
 CREATE INDEX IX_DistributionLines_DistributionId ON DistributionLines(DistributionId);
-CREATE INDEX IX_DistributionLines_FoodItemId ON DistributionLines(FoodItemId);
 CREATE INDEX IX_DistributionLines_InventoryLotId ON DistributionLines(InventoryLotId);
 
 CREATE TABLE Volunteers (

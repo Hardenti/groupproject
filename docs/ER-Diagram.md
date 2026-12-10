@@ -12,7 +12,6 @@ erDiagram
     FoodItems ||--o{ InventoryLots : stocked_as
     Households ||--o{ Distributions : receives
     Distributions ||--|{ DistributionLines : contains
-    FoodItems ||--o{ DistributionLines : distributed_as
     InventoryLots ||--o{ DistributionLines : issued_from
     Volunteers ||--o{ VolunteerShifts : works
 
@@ -80,7 +79,6 @@ erDiagram
     DistributionLines {
         int DistributionLineId PK
         int DistributionId FK
-        int FoodItemId FK
         int InventoryLotId FK
         real Quantity
     }
@@ -100,4 +98,4 @@ erDiagram
     }
 ```
 
-The diagram contains 11 tables. Each donated item/expiry batch is represented directly by an inventory lot linked to its donation header, avoiding duplicate donation-line and lot quantities. Distribution details resolve the distribution's one-to-many item relationship. `DistributionLines.InventoryLotId` preserves the exact source lot for each issued quantity, which supports reliable stock restoration and traceability.
+The diagram contains 11 tables. Each donated item/expiry batch is represented directly by an inventory lot linked to its donation header, avoiding duplicate donation-line and lot quantities. Distribution details resolve the distribution's one-to-many item relationship through the exact source lot, so the food item is not stored a second time on the line. `DistributionLines.InventoryLotId` preserves the source lot for each issued quantity, which supports reliable stock restoration and traceability.

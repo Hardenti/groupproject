@@ -66,11 +66,6 @@ public sealed class PantryDbContext(DbContextOptions<PantryDbContext> options) :
             .HasForeignKey(line => line.DistributionId)
             .OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<DistributionLine>()
-            .HasOne(line => line.FoodItem)
-            .WithMany(item => item.DistributionLines)
-            .HasForeignKey(line => line.FoodItemId)
-            .OnDelete(DeleteBehavior.Restrict);
-        modelBuilder.Entity<DistributionLine>()
             .HasOne(line => line.InventoryLot)
             .WithMany()
             .HasForeignKey(line => line.InventoryLotId)

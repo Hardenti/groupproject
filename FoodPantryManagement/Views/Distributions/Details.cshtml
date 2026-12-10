@@ -8,7 +8,7 @@
     <div class="table-responsive"><table class="table"><thead><tr><th>Food item</th><th>Quantity</th></tr></thead><tbody>
     @foreach (DistributionLine line in Model.Lines)
     {
-        <tr><td>@line.FoodItem?.Name</td><td>@line.Quantity.ToString("0.##") @line.FoodItem?.Unit</td></tr>
+        <tr><td>@line.InventoryLot?.FoodItem?.Name</td><td>@line.Quantity.ToString("0.##") @line.InventoryLot?.FoodItem?.Unit</td></tr>
     }
     </tbody></table></div>
     <a asp-action="Edit" asp-route-id="@Model.DistributionId" class="btn btn-primary">Edit distribution</a>
