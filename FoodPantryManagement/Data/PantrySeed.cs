@@ -40,7 +40,9 @@ public static class PantrySeed
             HouseholdSize = 3
         };
         FoodItem apples = new() { Name = "Apples", Unit = "lb", FoodCategory = produce };
+        FoodItem lettuce = new() { Name = "Lettuce", Unit = "head(s)", FoodCategory = produce };
         FoodItem rice = new() { Name = "Rice", Unit = "lb", FoodCategory = pantry };
+        FoodItem bread = new() { Name = "Bread", Unit = "loaf/loaves", FoodCategory = pantry };
         FoodItem beans = new() { Name = "Canned beans", Unit = "can(s)", FoodCategory = canned };
         FoodItem milk = new() { Name = "Shelf-stable milk", Unit = "carton(s)", FoodCategory = dairy };
         Volunteer volunteer = new() { Name = "Sample Volunteer", Email = "volunteer@example.org" };
@@ -63,10 +65,28 @@ public static class PantrySeed
         donation.Lots.Add(new InventoryLot
         {
             PantrySite = site,
+            FoodItem = lettuce,
+            QuantityReceived = 20,
+            QuantityRemaining = 20,
+            ReceivedAt = DateTime.Today,
+            ExpiresOn = DateTime.Today.AddDays(5)
+        });
+        donation.Lots.Add(new InventoryLot
+        {
+            PantrySite = site,
             FoodItem = rice,
             QuantityReceived = 50,
             QuantityRemaining = 50,
             ReceivedAt = DateTime.Today
+        });
+        donation.Lots.Add(new InventoryLot
+        {
+            PantrySite = site,
+            FoodItem = bread,
+            QuantityReceived = 24,
+            QuantityRemaining = 24,
+            ReceivedAt = DateTime.Today,
+            ExpiresOn = DateTime.Today.AddDays(5)
         });
         donation.Lots.Add(new InventoryLot
         {
@@ -78,7 +98,22 @@ public static class PantrySeed
             ExpiresOn = DateTime.Today.AddMonths(18)
         });
 
-        db.AddRange(site, produce, pantry, canned, dairy, donor, household, apples, rice, beans, milk, volunteer, donation);
+        db.AddRange(
+            site,
+            produce,
+            pantry,
+            canned,
+            dairy,
+            donor,
+            household,
+            apples,
+            lettuce,
+            rice,
+            bread,
+            beans,
+            milk,
+            volunteer,
+            donation);
         await db.SaveChangesAsync(cancellationToken);
 
         db.VolunteerShifts.Add(new VolunteerShift
